@@ -1,38 +1,66 @@
 # ATM Simulation with Banking Management
 
-A desktop ATM and banking management system written in Java with a Swing GUI.
+A desktop ATM and banking management application built in Java with a Swing GUI and flat-file persistence.
+
+## Overview
+
+This university Java project separates customer ATM workflows from bank staff (moderator) operations across Swing frames. Customer records are loaded from and written to local text files (`Recording.txt` and `Recordings.txt`) in the working directory so account updates persist between runs.
 
 ## Features
 
-**Customer (ATM)**
-- Log in with a PIN
-- Check balance, deposit, withdraw, and transfer money
-- Change PIN or delete the account
+### Customer (ATM)
 
-**Moderator (bank staff)**
-- Register customers with unique PINs
-- View, edit, and delete accounts
+- Log in with an account PIN (`User`).
+- Check current account balance.
+- Deposit and withdraw funds with validation.
+- Transfer funds to another account by account number.
+- Change account PIN or delete the account.
+- Self-register as a new customer with unique-PIN validation (`CustomerRegister`).
 
-Account data is saved to local files, so it persists between runs.
+### Moderator (Bank Staff)
 
-## Project structure
+- Add new customer accounts with unique PINs, account types, account numbers, and starting balances (`Moderator`).
+- View all stored customer accounts.
+- Update a customer's PIN.
+- Delete existing accounts with confirmation prompts.
+- Save updated account records back to disk.
 
-```
+## Tech Stack
+
+- Java
+- Java Swing & AWT (`JFrame`, `JOptionPane`, event listeners)
+- File I/O (`BufferedReader`, `FileReader`, `FileWriter`)
+
+## Project Structure
+
+```text
+.idea/                      IntelliJ IDEA workspace metadata
 JavaProject/src/
-  ATM.java               Entry point (initial window)
-  User.java              Customer dashboard and transactions
-  Moderator.java         Staff account management
-  CustomerRegister.java  New customer registration
+  ATM.java                  Main entry point launching InitialWindow
+  CustomerRegister.java     New customer registration form
+  Moderator.java            Staff account management dashboard
+  User.java                 Customer login form and transaction dashboard
+Atm_Simulation_with_Banking_Management.iml
+Java-Project.iml
+LICENSE                     MIT License
 ```
 
-## Run
+## Getting Started
 
-Open the project in IntelliJ IDEA and run `ATM.java`, or compile from the command line:
+### Prerequisites
+
+- JDK (Java Development Kit) installed with `javac` and `java` on your `PATH` (or IntelliJ IDEA)
+
+### Build & Run
 
 ```bash
+git clone https://github.com/nirob357/atm-banking-java.git
+cd atm-banking-java
 javac JavaProject/src/*.java
 java JavaProject.src.ATM
 ```
+
+> **Build note:** `ATM.java`, `CustomerRegister.java`, and `User.java` declare `package JavaProject.src;`, while `Moderator.java` omits a `package` declaration. In addition, the helper classes `InitialWindow` (referenced by `ATM.java`) and `AccountData` (referenced by `CustomerRegister.java`, `Moderator.java`, and `User.java`) are not currently committed in this repository, so the project will not compile standalone until those classes are restored and `Moderator.java` shares the same package.
 
 ## License
 
